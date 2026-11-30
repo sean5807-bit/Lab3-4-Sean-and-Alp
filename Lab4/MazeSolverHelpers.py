@@ -10,13 +10,20 @@ import math as m # Math module is imported for your use
 # Helper Functions
 class Cell:
     # Represents a single cell in the maze's grid
-    def __init__(self, x, y):
+    def __init__(self, x, y, neighbor = [], visited = False, cost = 0, flooded = False):
+        self.x = x
+        self.y = y
+        self.neighbors = neighbor
+        self.visted = visited
+        self.cost = cost
+        self.flooded = flooded
         # Initializes a cell with its coordinates and default attributes
         pass
 
 class Maze:
     # Manages the grid of Cells and handles maze-wide algorithms
     def __init__(self, nXCells, nYCells):
+
         # Initializes the maze grid with Cell objects
         pass
 
