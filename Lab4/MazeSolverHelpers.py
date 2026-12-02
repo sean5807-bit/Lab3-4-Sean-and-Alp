@@ -28,9 +28,9 @@ class Maze:
                 cdict[(x,y)] = Cell(x, y)
         self.grid = cdict
 
-    def get_cell(self, x, y):
+    def get_cell(self, coords):
         try:
-            return(self.grid((x,y)))
+            return(self.grid(coords))
         except:
             return None
 
@@ -116,11 +116,11 @@ def getWallConfiguration(IR0, IR3, IR6, threshold):
         blist.append(True)
     else:
         blist.append(False)
-    if round(4095/IR0, 3) > threshold:
+    if round(4095/IR3, 3) > threshold:
         blist.append(True)
     else:
         blist.append(False)
-    if round(4095/IR0, 3) > threshold:
+    if round(4095/IR6, 3) > threshold:
         blist.append(True)
     else:
         blist.append(False)
