@@ -27,8 +27,8 @@ class Maze:
         cdict = {}
         for x in range(nXCells):
             for y in range(nYCells):
-                self.cells[(x,y)] = Cell(x, y)
-        self.cells
+                cdict[(x,y)] = Cell(x, y)
+        self.cells = cdict
 
     def get_cell(self, coords):
         try:
