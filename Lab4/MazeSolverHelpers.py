@@ -28,9 +28,9 @@ class Maze:
                 cdict[(x,y)] = Cell(x, y)
         self.grid = cdict
 
-    def get_cell(self, coords):
+    def get_cell(self, x, y):
         try:
-            return(self.grid(coords))
+            return(self.grid((x,y)))
         except:
             return None
 
@@ -103,7 +103,12 @@ def getRobotOrientation(heading):
     return "E"
 
 def getPotentialNeighbors(currCell, orient):
-    pass
+    x, y = currCell
+    alist = [(x-1,y), (x, y+1), (x+1,y), (x, y-1)]
+    ddict = {"N": 0, "E": 1, "S": 2, "W": 3}
+    rlist = alist[ddict[orient]:] + alist[:ddict[orient]]
+    return rlist
+
 
 def getWallConfiguration(IR0, IR3, IR6, threshold):
     blist = []
