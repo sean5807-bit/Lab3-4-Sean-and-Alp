@@ -37,7 +37,7 @@ class Maze:
     def add_all_neighbors(self, nXCells, nYCells):
         for x in range(nXCells):
             for y in range(nYCells):
-                nlist = [(x, y+1), (x+1, y), (x, y-1), (x-1, y)]
+                nlist = [(x, y-1), (x-1, y), (x, y+1), (x+1, y)]
                 for ntup in nlist:
                     (tx, ty) = ntup
                     if tx < 0 or tx >= nXCells or ty < 0 or ty >= nYCells:
