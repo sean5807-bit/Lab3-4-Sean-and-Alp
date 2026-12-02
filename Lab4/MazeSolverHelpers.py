@@ -10,10 +10,11 @@ import math as m # Math module is imported for your use
 # Helper Functions
 class Cell:
     # Represents a single cell in the maze's grid
-    def __init__(self, x, y, neighbor = [], visited = False, cost = 0, flooded = False):
+    def __init__(self, x, y, neighbor = None, visited = False, cost = 0, flooded = False):
         self.x = x
         self.y = y
-        self.neighbors = neighbor
+        self.coords = (x, y)
+        self.neighbors = []
         self.visted = visited
         self.cost = cost
         self.flooded = flooded
@@ -23,21 +24,36 @@ class Cell:
 class Maze:
     # Manages the grid of Cells and handles maze-wide algorithms
     def __init__(self, nXCells, nYCells):
-
-        # Initializes the maze grid with Cell objects
-        pass
+        cdict = {}
+        for x in range(nXCells):
+            for y in range(nYCells):
+                self.cells[(x,y)] = Cell(x, y)
+        self.cells
 
     def get_cell(self, coords):
-        # Safely retrieves a cell object from the grid
-        pass
+        try:
+            return(self.cells(coords))
+        except:
+            return None
 
     def add_all_neighbors(self, nXCells, nYCells):
-        # Initializes all potential neighbors for every cell
-        pass
+        for x in range(nXCells):
+            for y in range(nYCells):
+                nlist = [(x-1, y), (x+1, y), (x, y-1), (x,y+1)]
+                for ntup in nlist:
+                    (tx, ty) = ntup
+                    if tx < 0 or tx >= nXCells or ty < 0 or ty >= nYCells:
+                        nlist.remove(ntup)
+                self.cells[(x,y)].neighbors.append(nlist)
 
     def update_neighbors(self, current_coords, navigable_neighbors):
-        # Updates the neighbors for a cell based on wall detection
-        pass
+        self.get_cell(current_coords).neighbors = navigable_neighbors
+        (tx,ty) = current_coords
+        for ntup in navigable_neighbors:
+            if self.get_cell(ntup) not in self.get_cell(current_coords).neighbors and self.get_cell(current_coords) in self.get_cell(ntup).neighbors:
+                self.get_cell(ntup).neighbors.remove(current_coords)
+            if self.get_cell(current_coords) not in self.get_cell(ntup).neighbors:
+                self.get_cell(ntup).neighbors.append(current_coords)
 
     def update_costs(self, goal_coords):
         # Runs the flood-fill algorithm to update the cost for every cell
@@ -61,22 +77,65 @@ class Maze:
                     queue.append(neighbor_cell)
 
     def get_next_cell(self, current_coords):
-        # Determines the best neighboring cell to move to
-        pass
+        undict = {}
+        vdict = {}
+        for ntup in self.get_cell(current_coords).neighbors:
+            if self.get_cell(ntup):
+                vdict[self.get_cell(ntup).cost] = ntup
+            else:
+                undict[self.get_cell(ntup).cost] = ntup
+        if undict:
+            return undict[min(undict.keys)]
+        elif vdict:
+            return vdict[min(vdict)]
+        else:
+            return None
 
 # Helper Functions
 
 def getRobotOrientation(heading):
-    pass
+    if heading > 315:
+        return "E"
+    if heading >225:
+        return "S"
+    if heading > 135:
+        return "W"
+    if heading > 45:
+        return "N"
+    return "E"
 
 def getPotentialNeighbors(currCell, orient):
     pass
 
 def getWallConfiguration(IR0, IR3, IR6, threshold):
-    pass
+    blist = []
+    if round(4095/IR0, 3) > threshold:
+        blist.append(True)
+    else:
+        blist.append(False)
+    if round(4095/IR0, 3) > threshold:
+        blist.append(True)
+    else:
+        blist.append(False)
+    if round(4095/IR0, 3) > threshold:
+        blist.append(True)
+    else:
+        blist.append(False)
+    return blist
 
 def getNavigableNeighbors(wallsAroundCell, possibleNeighbors, prevCell, nXCells, nYCells):
-    pass
+    rlist = [prevCell]
+    for i in range(3):
+        if wallsAroundCell == False:
+            (x,y) = possibleNeighbors[i]
+            if x>= 0 and x < nXCells and y>=0 and y< nYCells:
+                rlist.append((x,y))
+    return rlist
+
+
 
 def checkCellArrived(currentCell, dest):
-    pass
+    if currentCell == dest:
+        return True
+    else:
+        return False
