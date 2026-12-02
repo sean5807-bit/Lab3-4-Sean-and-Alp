@@ -10,8 +10,8 @@ import math as m # Math module is imported for your use
 # Helper Functions
 class Cell:
     # Represents a single cell in the maze's grid
-    def __init__(self, (x, y), neighbor = None, visited = False, cost = 0, flooded = False):
-        self.coords = coords
+    def __init__(self, x, y, neighbor = None, visited = False, cost = 0, flooded = False):
+        self.coords = (x, y)
         self.neighbors = []
         self.visited = visited
         self.cost = cost
