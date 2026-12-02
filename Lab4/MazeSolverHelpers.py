@@ -41,8 +41,8 @@ class Maze:
                 for ntup in nlist:
                     (tx, ty) = ntup
                     if tx < 0 or tx >= nXCells or ty < 0 or ty >= nYCells:
-                        nlist.remove(ntup)
-                self.grid[(x,y)].neighbors = nlist
+                        continue
+                    self.grid[(x,y)].neighbors.append(ntup)
 
     def update_neighbors(self, current_coords, navigable_neighbors):
         self.get_cell(current_coords).neighbors = navigable_neighbors
