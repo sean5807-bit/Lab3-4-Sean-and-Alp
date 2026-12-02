@@ -26,11 +26,11 @@ class Maze:
         for x in range(nXCells):
             for y in range(nYCells):
                 cdict[(x,y)] = Cell(x, y)
-        self.cells = cdict
+        self.grid = cdict
 
     def get_cell(self, coords):
         try:
-            return(self.cells(coords))
+            return(self.grid(coords))
         except:
             return None
 
@@ -42,7 +42,7 @@ class Maze:
                     (tx, ty) = ntup
                     if tx < 0 or tx >= nXCells or ty < 0 or ty >= nYCells:
                         nlist.remove(ntup)
-                self.cells[(x,y)].neighbors.append(nlist)
+                self.grid[(x,y)].neighbors.append(nlist)
 
     def update_neighbors(self, current_coords, navigable_neighbors):
         self.get_cell(current_coords).neighbors = navigable_neighbors
