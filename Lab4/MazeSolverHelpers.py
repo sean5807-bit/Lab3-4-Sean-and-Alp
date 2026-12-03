@@ -17,7 +17,7 @@ class Cell:
         self.cost = cost
         self.flooded = flooded
         # Initializes a cell with its coordinates and default attributes
-        pass
+        
 
 class Maze:
     # Manages the grid of Cells and handles maze-wide algorithms
