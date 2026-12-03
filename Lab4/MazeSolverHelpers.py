@@ -30,7 +30,7 @@ class Maze:
 
     def get_cell(self, coords):
         try:
-            return(self.grid(coords))
+            return(self.grid[coords])
         except:
             return None
 
@@ -46,12 +46,15 @@ class Maze:
 
     def update_neighbors(self, current_coords, navigable_neighbors):
         self.get_cell(current_coords).neighbors = navigable_neighbors
-        (tx,ty) = current_coords
-        for ntup in navigable_neighbors:
-            if self.get_cell(ntup) not in self.get_cell(current_coords).neighbors and self.get_cell(current_coords) in self.get_cell(ntup).neighbors:
-                self.get_cell(ntup).neighbors.remove(current_coords)
-            if self.get_cell(current_coords) not in self.get_cell(ntup).neighbors:
-                self.get_cell(ntup).neighbors.append(current_coords)
+        for coords, cell in self.grid.items():
+            if coords == current_coords:
+                continue
+            if coords in navigable_neighbors:
+                if current_coords not in cell.neighbors:
+                    cell.neighbors.append(current_coords)
+            elif current_coords in cell.neighbors:
+                cell.neighbors.remove(current_coords)
+        
 
     def update_costs(self, goal_coords):
         # Runs the flood-fill algorithm to update the cost for every cell
@@ -75,17 +78,19 @@ class Maze:
                     queue.append(neighbor_cell)
 
     def get_next_cell(self, current_coords):
-        undict = {}
-        vdict = {}
+        undict = []
+        vdict = []
+        #not actually dicts, had to convert to tuple lists because of errors
         for ntup in self.get_cell(current_coords).neighbors:
-            if self.get_cell(ntup):
-                vdict[self.get_cell(ntup).cost] = ntup
+            cell = self.get_cell(ntup)
+            if cell.visited:
+                vdict.append((cell.cost, ntup))
             else:
-                undict[self.get_cell(ntup).cost] = ntup
+                undict.append((cell.cost, ntup))
         if undict:
-            return undict[min(undict.keys)]
+            return min(undict)[1]
         elif vdict:
-            return vdict[min(vdict)]
+            return min(vdict)[1]
         else:
             return None
 
@@ -112,24 +117,26 @@ def getPotentialNeighbors(currCell, orient):
 
 def getWallConfiguration(IR0, IR3, IR6, threshold):
     blist = []
-    if round(4095/IR0, 3) > threshold:
+    if round(4095/IR0, 3) < threshold:
         blist.append(True)
     else:
         blist.append(False)
-    if round(4095/IR3, 3) > threshold:
+    if round(4095/IR3, 3) < threshold:
         blist.append(True)
     else:
         blist.append(False)
-    if round(4095/IR6, 3) > threshold:
+    if round(4095/IR6, 3) < threshold:
         blist.append(True)
     else:
         blist.append(False)
     return blist
 
 def getNavigableNeighbors(wallsAroundCell, possibleNeighbors, prevCell, nXCells, nYCells):
-    rlist = [prevCell]
+    rlist = []
+    if prevCell != None:
+        rlist.append(prevCell)
     for i in range(3):
-        if wallsAroundCell == False:
+        if wallsAroundCell[i] == False:
             (x,y) = possibleNeighbors[i]
             if x>= 0 and x < nXCells and y>=0 and y< nYCells:
                 rlist.append((x,y))
