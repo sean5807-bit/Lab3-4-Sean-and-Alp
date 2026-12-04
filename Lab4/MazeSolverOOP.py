@@ -25,7 +25,7 @@ import math as m # Math module is imported for your use
 ##################################################################################
 
 # robot is the instance of the robot that will allow us to call its methods.
-robot = Create3(Bluetooth())
+robot = Create3(Bluetooth("YUCHAN-BOT"))
 
 """
 Helpful Reminders:
@@ -56,9 +56,9 @@ CELL_DIM = 50
 
 # === ROBOT STATE VARIABLES
 PREV_CELL = None
-START = (0,1)
+START = (2,0)
 CURR_CELL = START
-DESTINATION = (1,0)
+DESTINATION = (0,0)
 
 # === PROXIMITY TOLERANCES
 WALL_THRESHOLD = 80
@@ -312,17 +312,20 @@ async def navigateMaze(robot):
         pos = await robot.get_position()
         orient = getRobotOrientation(pos.heading)
 
-        # BONUS blink orange and beep when there's a wall in front,
-        # so you can check the IR sensors and WALL_THRESHOLD are detecting walls
-        if walls[1]:
-            await robot.set_lights_blink_rgb(255, 128, 0)
-            await robot.play_note(Note.A4, 0.2)
-            await robot.wait(0.5)
+
 
         #this finds which neighboring cells are open
         walls = getWallConfiguration(ir[0], ir[3], ir[6], WALL_THRESHOLD)
         potential = getPotentialNeighbors(CURR_CELL, orient)
         navigable = getNavigableNeighbors(walls, potential, PREV_CELL, N_X_CELLS, N_Y_CELLS)
+        
+
+        # Bonus blink orange and beep when there's a wall in front,
+        # so you can check the IR sensors and WALL_THRESHOLD are detecting walls
+        if walls[1]:
+            await robot.set_lights_blink_rgb(255, 128, 0)
+            await robot.play_note(Note.A4, 0.2)
+            await robot.wait(0.5)
 
     #updates the map and chooses next cell
         maze.update_neighbors(CURR_CELL, navigable)
